@@ -1,0 +1,247 @@
+/* Carousel animations and transitions */
+@keyframes showContent {
+  from {
+    transform: translateY(-30px);
+    filter: blur(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    filter: blur(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.carousel-container {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+  margin-top: 0px;
+  /* border: 2px red solid; */
+}
+
+.carousel-background-gradient {
+  position: absolute;
+  width: 500px;
+  height: 450px;
+  top: 10%;
+  left: 50%;
+  transform: translate(-10%, -50%);
+  background: linear-gradient(225deg, #FF0ff2 0%, #6284FF 50%, #f000ff 100%);
+  border-radius: 20% 30% 80% 10%;
+  filter: blur(150px);
+  z-index: -1;
+  transition: all 1s;
+}
+
+.carousel-background-gradient.detail-active {
+  transform: translate(-100%, -50%) rotate(90deg);
+  filter: blur(130px);
+}
+
+.carousel-items-container {
+  position: absolute;
+  width: 1200px;
+  max-width: 90%;
+  height: 70%;
+  left: 50%;
+  margin-top: 10px;
+  transform: translateX(-50%);
+    /* border: 2px red dotted; */
+}
+
+.carousel-item {
+  position: absolute;
+  left: 0;
+  width: 70%;
+  height: 100%;
+  font-size: 15px;
+  transition: all 0.5s ease;
+}
+
+.carousel-item-image {
+  width: 30%;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: right 1.5s ease;
+  object-fit: contain;
+}
+
+.carousel-item-image.detail-active {
+  right: 50%;
+}
+
+/* Introduction section animations */
+.carousel-intro {
+  opacity: 0;
+  pointer-events: none;
+  width: 400px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: opacity 0.5s;
+}
+
+.carousel-intro.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.carousel-intro .title {
+  font-size: 2em;
+  font-weight: 500;
+  line-height: 1em;
+  animation: fadeIn 0.5s ease-in-out forwards;
+}
+
+.carousel-intro .topic {
+  font-size: 2em;
+  font-weight: 500;
+  animation: fadeIn 0.5s 0.2s ease-in-out forwards;
+  opacity: 0;
+}
+
+.carousel-intro .description {
+  font-size: small;
+  margin-top: 1rem;
+  animation: fadeIn 0.5s 0.4s ease-in-out forwards;
+  opacity: 0;
+}
+
+.carousel-intro .see-more-btn {
+  animation: fadeIn 0.5s 0.6s ease-in-out forwards;
+  opacity: 0;
+}
+
+/* Detail section */
+.carousel-detail {
+  opacity: 0;
+  pointer-events: none;
+  width: 50%;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: right;
+  transition: opacity 0.5s;
+}
+
+.carousel-detail.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.carousel-detail .title {
+  font-size: 4em;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  animation: fadeIn 0.5s ease-in-out forwards;
+  opacity: 0;
+}
+
+.carousel-detail .description {
+  font-size: small;
+  margin-bottom: 1.25rem;
+  animation: fadeIn 0.5s 0.2s ease-in-out forwards;
+  opacity: 0;
+}
+
+.carousel-detail .specifications {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  border-top: 1px solid hsl(var(--muted));
+  padding-top: 1.25rem;
+  animation: fadeIn 0.5s 0.4s ease-in-out forwards;
+  opacity: 0;
+}
+
+/* Navigation arrows */
+.carousel-arrows {
+  position: absolute;
+  bottom: 10px;
+  width: 1140px;
+  max-width: 90%;
+  display: flex;
+  justify-content: space-between;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.carousel-nav-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transition: opacity 0.5s;
+  margin-top: -220px;
+  /* border: 2px red dotted; */
+}
+
+.carousel-back-btn {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+.carousel-back-btn.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Responsive */
+@media screen and (max-width: 991px) {
+  .carousel-item {
+    width: 90%;
+  }
+  .carousel-detail.active {
+    overflow: auto;
+  }
+  .carousel-detail .title {
+    font-size: 2em;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .carousel-container {
+    height: 600px;
+  }
+  .carousel-item {
+    width: 100%;
+    font-size: 10px;
+  }
+  .carousel-items-container {
+    height: 100%;
+  }
+  .carousel-intro {
+    width: 50%;
+  }
+  .carousel-item-image {
+    width: 40%;
+  }
+  .carousel-detail {
+    backdrop-filter: blur(10px);
+    font-size: small;
+  }
+  .carousel-intro .description,
+  .carousel-detail .description {
+    height: 100px;
+    overflow: auto;
+  }
+}
